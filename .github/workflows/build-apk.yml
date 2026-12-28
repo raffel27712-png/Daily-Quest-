@@ -57,6 +57,19 @@ jobs:
           unzip -q "$ZIP_PATH" -d /tmp/quest
           cp -a /tmp/quest/. .
 
+      - name: Package extracted source
+        run: |
+          tar -czf /tmp/quest-source.tar.gz \
+            --exclude='./.git' \
+            -C /tmp/quest .
+
+      - name: Upload extracted source
+        uses: actions/upload-artifact@v4
+        with:
+          name: Quest-Source
+          path: /tmp/quest-source.tar.gz
+          retention-days: 7
+
       - name: Check project
         run: |
           test -d app
