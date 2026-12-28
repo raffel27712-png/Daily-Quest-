@@ -41,18 +41,28 @@ jobs:
         run: |
           mkdir -p /tmp/quest
 
-          ZIP_PATH=$(find . -type f -iname "*.zip" ! -name "gradle.zip" | head -n 1)
-
-          if [ -z "$ZIP_PATH" ]; then
-            echo "ZIP tidak ditemukan"
+          if [ -f "./Quest.zip" ]; then
+            ZIP_PATH="./Quest.zip"
+          elif [ -f "./quest.zip" ]; then
+            ZIP_PATH="./quest.zip"
+          elif [ -f "./QuestAkademiAndroid-project.zip" ]; then
+            ZIP_PATH="./QuestAkademiAndroid-project.zip"
+          else
+            echo "ZIP proyek tidak ditemukan!"
             find . -type f -name "*.zip"
             exit 1
           fi
 
-          echo "ZIP ditemukan: $ZIP_PATH"
+          echo "Menggunakan file: $ZIP_PATH"
 
           unzip -q "$ZIP_PATH" -d /tmp/quest
           cp -a /tmp/quest/. .
+
+      - name: Check project files
+        run: |
+          test -d app
+          test -f app/build.gradle
+          echo "Struktur proyek ditemukan!"
 
       - name: Build APK
         run: gradle --no-daemon assembleDebug
