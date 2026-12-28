@@ -1,5 +1,5 @@
 
-name: Build Quest Akademi APK
+name: Update Build APK
 
 on:
   workflow_dispatch:
@@ -67,8 +67,12 @@ jobs:
       - name: Build APK
         run: gradle --no-daemon assembleDebug
 
+      - name: Rename APK
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk Quest.apk
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Quest-Akademi-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: Quest
+          path: Quest.apk
