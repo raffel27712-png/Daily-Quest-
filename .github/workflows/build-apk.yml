@@ -39,7 +39,7 @@ jobs:
       - name: Extract Android project
         run: |
           mkdir -p /tmp/quest
-          ZIP_PATH=$(find . -type f -name "Quest.zip" | head -n 1)
+          ZIP_PATH=$(find . -type f -name "quest.zip" | head -n 1)
           if [ -z "$ZIP_PATH" ]; then
             echo "ZIP tidak ditemukan"
             find . -type f -name "*.zip"
