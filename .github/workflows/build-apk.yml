@@ -35,12 +35,10 @@ jobs:
           curl -L https://services.gradle.org/distributions/gradle-8.7-bin.zip -o gradle.zip
           unzip -q gradle.zip -d /tmp
           echo "/tmp/gradle-8.7/bin" >> "$GITHUB_PATH"
-
-      - name: Extract Android project
-        run: |
-          unzip -q QuestAkademiAndroid-project.zip -d /tmp/quest
-          cp -a /tmp/quest/. .
-
+- name: Extract Android project
+  run: |
+    unzip -q QuestAkademi-Source.zip -d /tmp/quest
+    cp -a /tmp/quest/. .
       - name: Build APK
         run: gradle --no-daemon assembleDebug
 
