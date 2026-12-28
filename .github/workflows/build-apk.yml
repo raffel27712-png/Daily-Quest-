@@ -10,7 +10,6 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -35,12 +34,14 @@ jobs:
         run: |
           curl -L https://services.gradle.org/distributions/gradle-8.7-bin.zip -o gradle.zip
           unzip -q gradle.zip -d /tmp
-                - name: Extract Android project
-      -       - name: Extract Android project
+          echo "/tmp/gradle-8.7/bin" >> "$GITHUB_PATH"
+
+      - name: Extract Android project
         run: |
+          mkdir -p /tmp/quest
           ZIP_PATH=$(find . -type f -name "QuestAkademi-Source.zip" | head -n 1)
           if [ -z "$ZIP_PATH" ]; then
-            echo "File ZIP tidak ditemukan"
+            echo "ZIP tidak ditemukan"
             find . -type f -name "*.zip"
             exit 1
           fi
