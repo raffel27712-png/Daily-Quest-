@@ -36,7 +36,7 @@ jobs:
           curl -L https://services.gradle.org/distributions/gradle-8.7-bin.zip -o gradle.zip
           unzip -q gradle.zip -d /tmp
                 - name: Extract Android project
-      - name: Extract Android project
+      -       - name: Extract Android project
         run: |
           ZIP_PATH=$(find . -type f -name "QuestAkademi-Source.zip" | head -n 1)
           if [ -z "$ZIP_PATH" ]; then
