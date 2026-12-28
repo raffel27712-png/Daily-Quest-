@@ -53,16 +53,14 @@ jobs:
             exit 1
           fi
 
-          echo "Menggunakan file: $ZIP_PATH"
-
+          echo "Menggunakan: $ZIP_PATH"
           unzip -q "$ZIP_PATH" -d /tmp/quest
           cp -a /tmp/quest/. .
 
-      - name: Check project files
+      - name: Check project
         run: |
           test -d app
           test -f app/build.gradle
-          echo "Struktur proyek ditemukan!"
 
       - name: Build APK
         run: gradle --no-daemon assembleDebug
